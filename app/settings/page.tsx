@@ -273,6 +273,17 @@ export default function SettingsPage() {
             </button>
 
             <button
+              onClick={() => router.push("/connect-telegram")}
+              className="w-full flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <MessageSquare size={20} className="text-gray-600" />
+                <span className="font-semibold text-gray-800">Connect Telegram Support</span>
+              </div>
+              <div className="text-gray-400">›</div>
+            </button>
+
+            <button
               onClick={() => router.push("/payment-methods")}
               className="w-full flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
             >
