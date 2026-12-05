@@ -165,7 +165,7 @@ export default function GetStartedPage() {
           {errorMessage && (
             <div className="bg-red-500/20 border border-red-500 rounded-lg p-3 text-center">
               <p className="text-white font-semibold text-xs">{errorMessage}</p>
-              <p className="text-white/80 text-xs mt-1">Redirecting to login...</p>
+              <p className="text-white/80 text-xs mt-1">Please check the details and try again.</p>
             </div>
           )}
 
