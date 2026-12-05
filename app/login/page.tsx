@@ -41,26 +41,27 @@ export default function LoginPage() {
 
     setIsLoading(true)
 
-    const registeredUsers = JSON.parse(localStorage.getItem("registeredUsers") || "[]")
-    const user = registeredUsers.find((u: any) => u.email === formData.email)
-
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    if (!user) {
-      setErrorMessage("Invalid email or password")
+    try {
+      const response = await fetch("/api/account-auth", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "login", email: formData.email, password: formData.password }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || "Invalid email or password.")
+      localStorage.setItem("userData", JSON.stringify({
+        id: data.customer.id,
+        fullName: data.customer.fullName,
+        email: data.customer.email,
+        hasCompletedOnboarding: true,
+      }))
+      setWelcomeUser(data.customer.fullName)
+      setIsLoading(false)
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Unable to sign in. Please try again.")
       setIsLoading(false)
       return
     }
-
-    if (user.password !== formData.password) {
-      setErrorMessage("Wrong password. Please try again.")
-      setIsLoading(false)
-      return
-    }
-
-    localStorage.setItem("userData", JSON.stringify(user))
-    setWelcomeUser(user.fullName)
-    setIsLoading(false)
 
     router.push("/verify-pin")
   }

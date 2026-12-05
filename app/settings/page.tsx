@@ -140,6 +140,7 @@ export default function SettingsPage() {
   }
 
   const handleLogout = () => {
+    void fetch("/api/account-auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "logout" }) })
     localStorage.removeItem("userData")
     localStorage.removeItem("userBalance")
     localStorage.removeItem("completedTasks")
@@ -268,6 +269,17 @@ export default function SettingsPage() {
               <div className="flex items-center gap-3">
                 <Lock size={20} className="text-gray-600" />
                 <span className="font-semibold text-gray-800">Security & Privacy</span>
+              </div>
+              <div className="text-gray-400">›</div>
+            </button>
+
+            <button
+              onClick={() => router.push("/connect-telegram")}
+              className="w-full flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <MessageSquare size={20} className="text-gray-600" />
+                <span className="font-semibold text-gray-800">Connect Telegram Support</span>
               </div>
               <div className="text-gray-400">›</div>
             </button>
