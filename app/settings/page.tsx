@@ -139,7 +139,8 @@ export default function SettingsPage() {
     router.push("/dashboard")
   }
 
-  const handleLogout = () => {\n    void fetch("/api/account-auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "logout" }) })
+  const handleLogout = () => {
+    void fetch("/api/account-auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "logout" }) })
     localStorage.removeItem("userData")
     localStorage.removeItem("userBalance")
     localStorage.removeItem("completedTasks")
