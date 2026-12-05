@@ -42,30 +42,28 @@ export default function GetStartedPage() {
 
     setIsLoading(true)
 
-    const registeredUsers = JSON.parse(localStorage.getItem("registeredUsers") || "[]")
-    const existingUser = registeredUsers.find((user: any) => user.email === formData.email)
-
-    await new Promise((resolve) => setTimeout(resolve, 3000))
-
-    if (existingUser) {
-      setErrorMessage("EMAIL and NAME Already Registered")
+    try {
+      const response = await fetch("/api/account-auth", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "register", ...formData }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || "Unable to create your account.")
+      localStorage.setItem("userData", JSON.stringify({
+        id: data.customer.id,
+        fullName: data.customer.full_name || formData.fullName,
+        email: data.customer.email || formData.email,
+        registeredAt: new Date().toISOString(),
+        hasCompletedOnboarding: true,
+      }))
       setIsLoading(false)
-      setTimeout(() => {
-        router.push("/login")
-      }, 2000)
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Unable to create your account. Please try again.")
+      setIsLoading(false)
       return
     }
 
-    const newUser = {
-      ...formData,
-      registeredAt: new Date().toISOString(),
-      hasCompletedOnboarding: true,
-    }
-    registeredUsers.push(newUser)
-    localStorage.setItem("registeredUsers", JSON.stringify(registeredUsers))
-    localStorage.setItem("userData", JSON.stringify(newUser))
-
-    setIsLoading(false)
     router.push("/create-pin")
   }
 
